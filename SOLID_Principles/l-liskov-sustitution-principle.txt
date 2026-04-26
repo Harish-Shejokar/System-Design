@@ -29,9 +29,7 @@ You're treating Ostrich like any other Bird, but it can’t fly, so it breaks th
 
 
 Good Example: Fixed with Better Hierarchy
-js
-Copy
-Edit
+
 class Bird {
   makeSound() {
     console.log("Chirp chirp!");

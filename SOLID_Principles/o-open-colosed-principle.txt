@@ -1,6 +1,6 @@
  Notification System
 Scenario:
-You need a system to send notifications through Email and SMS. You want to add new notification types (e.g., Push Notification) without modifying the existing notification system.
+You need a system to send notifications through Email and SMS. Now You want to add new notification types (e.g., Push Notification) without modifying the existing notification system.
 
 Implementation:
 
