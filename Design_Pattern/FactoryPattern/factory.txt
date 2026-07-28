@@ -1,0 +1,33 @@
+factory pattern is used when we dont want Create Object without 
+exposing intantiation logic the client.
+
+conclustion - one class which have multiplle ways/methods to do one task, that time use Factory pattern & club class creation in that pattern only.
+
+        or 
+
+If a task can be done in different ways (different classes), and many places in your code need "the right one" without wanting to worry about which class to create — club that decision-making + object-creation into one Factory class. The caller just says "I want X" and gets a ready-to-use object back.
+
+
+eg - Payment gateway, parser
+
+key-points : 
+1.client doesn't know the exact className.
+2.Centralize object creation logic.
+
+class paypal{
+    ----logic----
+}
+
+class stripe{
+    ----logic----
+}
+
+
+class paymentFactory{
+    switch(paymentMethod){
+        case "paypal" : return new Paypal();
+        case "stripe" : return new Stripe();
+    }
+}
+
+
