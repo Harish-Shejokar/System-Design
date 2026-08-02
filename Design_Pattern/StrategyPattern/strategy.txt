@@ -1,0 +1,7 @@
+
+
+Strategy Pattern is used when one task can be done in multiple ways. Instead of writing all the logic in one class using if-else, we create a separate class for each way (strategy). All these classes implement the same interface. Then, a master (context) class (like FileManager or ShoppingCart) accepts the required strategy and simply calls it. The master class doesn't know how the work is done; it only knows which strategy to use. This makes the code cleaner, easier to read, easier to maintain, and allows us to add new strategies without changing the existing code.
+
+One-line version
+
+One task + multiple ways to perform it = Use Strategy Pattern. Keep each way in a separate class and let the main class use the required strategy at runtime.
