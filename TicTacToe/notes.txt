@@ -1,0 +1,55 @@
+
+Q. Design a Tic-Tac-Toe ?
+ 
+first thought comes in mind during interview - whatever it is - just write it down like - (talk loud so interviewer can understand and also confirm with him thte below requirements).
+
+1. it will 3*3 board game.
+2. it will be 2 player game with symbol 'X' & 'O'.
+3. if any one row (vertical , horizontal or diagonal ) formed that player won.
+4 if all column filled without forming row than it will be draw.
+
+
+
+Most of Cases of any problem , below are mostly used design pattern : 
+1. Strategy Pattern (v.v.imp so mention it) 
+2. Factory Pattern (v.v.imp so mention it)
+
+3. State Design Pattern 
+4. Observer Desing Pattern
+
+
+Explain design pattern to interview briefly so interviewer have idea that 
+you know design pattern.  
+No need to explain everything but some pattern explain.
+
+
+First talking our loudly and confirm/repeating requirements to interviewer.
+
+1. it will be 3*3 game.
+2. two human player.
+3. Move Validation to ensure that no wrong move made.
+4. Detection of Win and draw scenario.
+
+
+-> Symobol enum :  to make sure there are 2 sybol only - 'X' & 'O' & Empty Cell of Board as Well
+
+
+-> Board class :  which is nothing but 3*3(or any size) 2d array in which game is played , this class contains methods for validation move , making move & checking game state.
+
+
+-> Player class : this class represent player in the game , it contains player Symbol & Strategy for making moves.
+
+
+-> Position class : this class encapsulates the position on the board, it is used to represent location of move, support quality check & readable formatting.
+
+-> Player Strategy interface : this interface is required to define there can be Human player or Computer player in game - so for future safety we are just implemention this. 
+     eg - class HumanyPlayerStrategy & class ComputerPlayerStrategy
+
+-> GameState interface : in game there can be multiple state like - xTurn state, oTurn state, xWon state, oWon state.
+
+-> Board class : this class will define Board with all Empty symbol in it & in this class only we define methods like - validatingMove, makingMove & checkingGameState.
+
+
+
+
+
