@@ -31,7 +31,7 @@ First talking our loudly and confirm/repeating requirements to interviewer.
 4. Detection of Win and draw scenario.
 
 
--> Symobol enum :  to make sure there are 2 sybol only - 'X' & 'O' & Empty Cell of Board as Well
+-> Symobol enum :  to make sure there are 2 symbol only - 'X' & 'O' & Empty Cell of Board as Well
 
 
 -> Board class :  which is nothing but 3*3(or any size) 2d array in which game is played , this class contains methods for validation move , making move & checking game state.
@@ -42,12 +42,14 @@ First talking our loudly and confirm/repeating requirements to interviewer.
 
 -> Position class : this class encapsulates the position on the board, it is used to represent location of move, support quality check & readable formatting.
 
--> Player Strategy interface : this interface is required to define there can be Human player or Computer player in game - so for future safety we are just implemention this. 
+-> Player Strategy interface : this interface is required to define there can be Human player or Computer player in game - so for future safety we are just implementing this. 
      eg - class HumanyPlayerStrategy & class ComputerPlayerStrategy
 
 -> GameState interface : in game there can be multiple state like - xTurn state, oTurn state, xWon state, oWon state.
 
 -> Board class : this class will define Board with all Empty symbol in it & in this class only we define methods like - validatingMove, makingMove & checkingGameState.
+
+-> BoardGames interface : this interface illustrate how large company handle multiple games, including board games and non-board games. Tic-tac-toe is an example of game that is child of BoardGame interface.
 
 
 

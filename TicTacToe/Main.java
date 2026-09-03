@@ -2,9 +2,7 @@ package TicTacToe;
 
 import java.util.Scanner;
 
-public class TicTacToe {
 
-}
 
 enum Symbol {
     X, O, EMPTY;
@@ -205,8 +203,8 @@ class Board {
         return pos.row >= 0 && pos.row < rows && pos.col >= 0 && pos.col < columns
                 && grid[pos.row][pos.col] == Symbol.EMPTY;
     }
-    
-    public void makeMove(Position pos, Symbol symbol){
+
+    public void makeMove(Position pos, Symbol symbol) {
         grid[pos.row][pos.col] = symbol;
     }
 
@@ -244,7 +242,7 @@ class Board {
         // Additional logic to handle a draw or continue in progress can be added
         // here
     }
-  
+
     private boolean isWinningLine(Symbol[] line) {
         Symbol first = line[0];
         for (Symbol s : line) {
@@ -254,7 +252,7 @@ class Board {
         }
         return true;
     }
-    
+
     public void printBoard() {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
@@ -283,3 +281,73 @@ class Board {
     }
 
 }
+
+
+interface BoardGame {
+    void play();
+}
+
+
+class TicTacToe implements BoardGame {
+    private Board board;
+    private Player playerX;
+    private Player playerO;
+    private Player currentPlayer;
+    private GameContext gameContext;
+
+    // set currentPlayer to 'X' to start a game it can be set to 'O' as well
+    public TicTacToe(PlayerStrategy xStrategy, PlayerStrategy oStrategy, int rows, int columns) {
+        board = new Board(rows, columns);
+        playerX = new Player(Symbol.X, xStrategy);
+        playerO = new Player(Symbol.O, oStrategy);
+        currentPlayer = playerX;
+        gameContext = new GameContext();
+    }
+
+    //loop will continue until game is over
+    @Override
+    public void play() {
+        do {
+            board.printBoard();
+            Position move = currentPlayer.getPlayerStrategy().makeMove(board);
+            board.makeMove(move, currentPlayer.getSymbol());
+
+            board.checkGameState(gameContext);
+            switchPlayer();
+        } while (!gameContext.isGameOver());
+        announceResult();
+    }
+
+    private void switchPlayer() {
+        currentPlayer = (currentPlayer == playerX) ? playerO : playerX;
+    }
+
+    private void announceResult() {
+        GameState state = gameContext.getCurrentState();
+
+        if (state instanceof XwonState)
+            System.out.println("X player Wins");
+        else if (state instanceof OwonState)
+            System.out.println("O player Wins");
+        else
+            System.out.println("Its a Draw");
+    }
+}
+
+
+
+
+    // Entry point of Game
+
+public class Main {
+     public static void main(String[] args) {
+         PlayerStrategy playerXStrategy = new HumanPlayerStrategy("player X");
+         PlayerStrategy playerOStrategy = new HumanPlayerStrategy("plyaer O");
+
+         TicTacToe game = new TicTacToe(playerXStrategy, playerOStrategy, 3, 3);
+         game.play();
+
+     }
+}
+
+
