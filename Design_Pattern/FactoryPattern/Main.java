@@ -25,23 +25,24 @@ class Paypal implements PaymentMethod {
 
 class PaymentFactory {
     public static PaymentMethod getPaymentMethod(String paymentType) {
-        if( paymentType == "CreditCard" ){
+        if (paymentType == "CreditCard") {
             return new CreditCard();
-        }
-        else if( paymentType == "UPI" ){
+        } else if (paymentType == "UPI") {
             return new CreditCard();
-        }
-        else if( paymentType == "Paypal" ){
+        } else if (paymentType == "Paypal") {
             return new CreditCard();
-        }
-        else{
+        } else {
             throw new IllegalArgumentException("unknow paymentMethod type");
         }
+    }
+    
+    private void pay(){
+
     }
 }
 
 
-public class CheckoutService {
+class CheckoutService {
     public void checkout(String paymentType, double amount) {
         PaymentMethod payment = PaymentFactory.getPaymentMethod(paymentType);
         payment.pay(amount);
@@ -53,6 +54,6 @@ public class Main {
         CheckoutService checkout = new CheckoutService();
         
         checkout.checkout("upi", 499.0);        
-        checkout.checkout("creditcard", 1200.0); /
+        checkout.checkout("creditcard", 1200.0); 
     }
 }

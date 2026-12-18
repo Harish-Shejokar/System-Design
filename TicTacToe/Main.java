@@ -104,6 +104,7 @@ class HumanPlayerStrategy implements PlayerStrategy {
 
 interface GameState {
     void next(GameContext context, Player player, boolean hasWon);
+
     boolean isGameOver();
 }
 

@@ -1,7 +1,7 @@
 
 Q. Design a Tic-Tac-Toe ?
  
-first thought comes in mind during interview - whatever it is - just write it down like - (talk loud so interviewer can understand and also confirm with him thte below requirements).
+first thought comes in mind during interview - whatever it is - just write it down like - (talk loud so interviewer can understand and also confirm with him that below requirements).
 
 1. it will 3*3 board game.
 2. it will be 2 player game with symbol 'X' & 'O'.

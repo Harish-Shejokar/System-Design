@@ -46,8 +46,8 @@ class FileManager {
 
 class MainMethod {
     public static void main(String[] args) {
-        CompressionStrategy fileCopressionByRar = new RarCompression();
-        FileManager fileManager = new FileManager(fileCopressionByRar);
+        CompressionStrategy fileCompressionByRar = new RarCompression();
+        FileManager fileManager = new FileManager(fileCompressionByRar);
         fileManager.downloadFile();
     }
 }
