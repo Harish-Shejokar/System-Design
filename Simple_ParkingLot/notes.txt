@@ -1,0 +1,11 @@
+Design a simple parking lot system that can park cars and remove them when they leave.
+Requirements
+1. The parking lot has a fixed capacity of 10 spots.
+2. Each parking spot can accommodate only one car.
+3. When a car arrives:
+   - Find the first available spot.
+   - Assign the car to that spot.
+   - If no spot is available, print Parking Lot Full.
+4. When a car leaves:
+   - Release its parking spot.
+5. Display all parking spots and their current status.
