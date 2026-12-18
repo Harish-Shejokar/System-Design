@@ -1,0 +1,13 @@
+
+Create a calculator that supports four operations:
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+Requirements
+- Accept two numbers.
+- Perform the selected operation.
+- Return the result.
+
+
+
